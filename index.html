@@ -45,14 +45,14 @@ a{color:inherit;text-decoration:none}
 
 <!-- NAV -->
 <style>
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;mix-blend-mode:difference;color:#fff}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;background:var(--ink);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .nav svg{height:20px;width:auto;display:block}
 .nav ul{display:flex;gap:26px;list-style:none;font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.nav ul a{opacity:.7}.nav ul a:hover{opacity:1}
+.nav ul a{opacity:.8}.nav ul a:hover{opacity:1}
 .nav .bg{display:none;background:none;border:0;color:inherit;cursor:pointer;width:40px;height:40px;position:relative;margin-right:-10px}.nav .bg:before,.nav .bg:after{content:"";position:absolute;left:10px;right:10px;height:2px;background:currentColor;top:14px;transition:transform .3s,top .3s}.nav .bg:after{top:24px}
 .nav.open .bg:before{top:19px;transform:rotate(45deg)}.nav.open .bg:after{top:19px;transform:rotate(-45deg)}
-@media(max-width:760px){.nav .bg{display:block}.nav ul{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;background:#fff;color:#111;mix-blend-mode:normal;padding:8px 5vw 16px}.nav.open ul{display:flex}.nav ul li{border-top:1px solid #e5e5e5}.nav ul a{display:block;padding:14px 0;opacity:1;font-size:13px}.nav.open{mix-blend-mode:normal;background:#fff;color:#111}}
+@media(max-width:760px){.nav .bg{display:block}.nav ul{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;gap:0;background:var(--ink);color:#fff;padding:8px 5vw 16px}.nav.open ul{display:flex}.nav ul li{border-top:1px solid rgba(255,255,255,.12)}.nav ul a{display:block;padding:14px 0;opacity:1;font-size:13px}}
 </style>
 <nav class="nav"><div class="wrap">
   <a href="#top" aria-label="phase"><svg viewBox="0 0 985 523"><use href="#logo"/></svg></a>
