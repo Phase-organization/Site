@@ -187,12 +187,11 @@ a{color:inherit;text-decoration:none}
 .rstats{display:flex;gap:32px}
 .rstats b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;line-height:1}
 .rstats span{display:block;margin-top:6px;font-size:12px;color:var(--mut);font-weight:600}
-.tabs{display:flex;gap:6px;margin-top:40px}
-.tabs button{background:transparent;border:1px solid var(--ink);color:var(--ink);padding:8px 16px;font-family:var(--disp);font-weight:700;font-size:11px;letter-spacing:.16em;cursor:pointer}
-.tabs button.on{background:var(--ink);color:var(--paper)}
-.yr{margin-top:28px}.yr[hidden]{display:none}
-.yr h3{font-family:var(--disp);font-weight:900;font-size:36px;letter-spacing:-.04em;line-height:1;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}.yr h3 small{font-size:14px;font-weight:700;color:var(--mut);letter-spacing:.08em;margin-left:6px;vertical-align:middle}
-.r{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;transition:padding-left .25s ease,background .25s ease}.r:hover{padding-left:10px;background:rgba(0,0,0,.03)}
+.yr{margin-top:22px}.rec .top+.yr{margin-top:44px}
+.yr.closed .rows{display:none}
+.yr h3{font-family:var(--disp);font-weight:900;font-size:36px;letter-spacing:-.04em;line-height:1;padding-bottom:10px;border-bottom:1.5px solid var(--ink);cursor:pointer;display:flex;align-items:baseline;user-select:none}
+.yr h3 i{margin-left:auto;font-style:normal;font-weight:500;font-size:26px;color:var(--mut);transition:transform .25s}.yr h3 small{font-size:14px;font-weight:700;color:var(--mut);letter-spacing:.08em;margin-left:6px;vertical-align:middle}
+.r{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4;transition:padding-left .25s ease,background .25s ease}.r:hover{padding-left:10px;background:rgba(0,0,0,.03)}
 .r .d{font-size:12px;font-weight:700;color:var(--mut)}
 .r .t{font-weight:600}
 .r .w{font-size:13px;color:var(--mut);font-weight:500;text-align:right}
@@ -200,7 +199,7 @@ a{color:inherit;text-decoration:none}
 </style>
 <section class="sec rec" id="records"><div class="wrap rv">
   <div class="top">
-    <div><div class="kick">Records · 2025–2026</div><h2 class="disp h2">숫자로 보는 Phase</h2></div>
+    <div><div class="kick">Records · 2025–2026</div><h2 class="disp h2">숫자로 보는 phase</h2></div>
     <div class="rstats">
       <div><b>29</b><span>수상 · 본선</span></div>
       <div><b>6</b><span>CTF 1등</span></div>
@@ -208,8 +207,7 @@ a{color:inherit;text-decoration:none}
       <div><b>12</b><span>수상 부원</span></div>
     </div>
   </div>
-  <div class="tabs"><button class="on" data-y="all">ALL</button><button data-y="2026">2026</button><button data-y="2025">2025</button></div>
-  <div class="yr" data-y="2026"><h3>2026 <small>22</small></h3><div class="rows">
+  <div class="yr" data-y="2026"><h3 tabindex="0" role="button" aria-expanded="true">2026 <small>22</small><i>−</i></h3><div class="rows">
     <div class="r"><span class="d">12월</span><span class="t">선린 LLM기반 퍼징 워크플로우 취약점 탐색 우수 프로젝트</span><span class="w">여현빈, 신동효</span></div>
     <div class="r"><span class="d">12월</span><span class="t">LISATHON 2026 본선 3등</span><span class="w">신동효</span></div>
     <div class="r"><span class="d">11월</span><span class="t">현대오토에버 화이트해커 경진대회 최우수상</span><span class="w">임현빈</span></div>
@@ -233,7 +231,7 @@ a{color:inherit;text-decoration:none}
     <div class="r"><span class="d">4월</span><span class="t">서울기능경기대회 사이버보안 은상</span><span class="w">여현빈</span></div>
     <div class="r"><span class="d">3월</span><span class="t">Codegate 2026 본선 진출</span><span class="w">김석희, 한유성</span></div>
   </div></div>
-  <div class="yr" data-y="2025"><h3>2025 <small>6</small></h3><div class="rows">
+  <div class="yr" data-y="2025"><h3 tabindex="0" role="button" aria-expanded="true">2025 <small>6</small><i>−</i></h3><div class="rows">
     <div class="r"><span class="d">12월</span><span class="t">선린 미라이봇넷 우수 프로젝트 선정</span><span class="w">김정원</span></div>
     <div class="r"><span class="d">9월</span><span class="t">IoT 아이디어 공모전 2등</span><span class="w">강현</span></div>
     <div class="r"><span class="d">8월</span><span class="t">시스코 네트워크 아카데미 우수상</span><span class="w">김정원</span></div>
@@ -321,11 +319,10 @@ a{color:inherit;text-decoration:none}
     var y=scrollY;nav.classList.toggle('hide',y>last&&y>120);last=y;
     var bg=document.querySelector('.ct .bg');if(bg){var r=bg.parentNode.getBoundingClientRect();bg.style.setProperty('--py',((r.top-innerHeight/2)*-0.08)+'px')}
   },{passive:true});
-  var tabs=document.querySelectorAll('.tabs button'),yrs=document.querySelectorAll('.yr');
-  tabs.forEach(function(b){b.addEventListener('click',function(){
-    tabs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
-    yrs.forEach(function(s){s.hidden=!(b.dataset.y==='all'||s.dataset.y===b.dataset.y)});
-  })});
+  document.querySelectorAll('.yr h3').forEach(function(h){
+    function t(){var c=h.parentNode.classList.toggle('closed');h.setAttribute('aria-expanded',!c);h.querySelector('i').textContent=c?'+':'−'}
+    h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+  });
   document.querySelectorAll('.q button').forEach(function(b){b.setAttribute('aria-expanded','false');b.addEventListener('click',function(){var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
   var bg=document.querySelector('.nav .bg');bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
   document.querySelectorAll('.nav ul a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')})});
