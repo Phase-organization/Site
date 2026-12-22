@@ -82,7 +82,7 @@ a{color:inherit;text-decoration:none}
 .hero .nums div{text-align:right}
 .hero .nums b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;line-height:1}
 .hero .nums span{display:block;margin-top:6px;font-size:12px;color:var(--mut);font-weight:600}
-@media(max-width:860px){.hero{flex-direction:column;justify-content:center;align-items:stretch}.hero .cut{clip-path:polygon(100% 90%,100% 100%,0 100%,0 97%)}.hero .wrap{padding:100px 0 0}.hero .nums{position:relative;z-index:1;width:90vw;margin:40px auto 120px;color:#fff;gap:28px;flex-wrap:wrap;right:auto;bottom:auto}.hero .nums div{text-align:left}.hero .nums span{color:rgba(255,255,255,.55)}}
+@media(max-width:860px){.hero{min-height:0;flex-direction:column;justify-content:flex-start;align-items:stretch}.hero .cut{position:static;order:9;width:100%;height:110px;clip-path:polygon(100% 0,100% 100%,0 100%)}.hero .wrap{padding:110px 0 0}.hero .nums{position:relative;z-index:1;width:90vw;margin:40px auto 20px;color:#fff;gap:28px;flex-wrap:wrap;right:auto;bottom:auto}.hero .nums div{text-align:left}.hero .nums span{color:rgba(255,255,255,.55)}}
 </style>
 <header class="hero dark" id="top">
   <div class="cut"></div>
@@ -94,7 +94,7 @@ a{color:inherit;text-decoration:none}
   </div>
   <div class="nums">
     <div><b data-n="3">0</b><span>연합 학교</span></div>
-    <div><b data-n="29">0</b><span>수상 · 본선</span></div>
+    <div><b data-n="30">0</b><span>수상 · 본선</span></div>
     <div><b data-n="2026">0</b><span>출범</span></div>
   </div>
 </header>
@@ -201,13 +201,14 @@ a{color:inherit;text-decoration:none}
   <div class="top">
     <div><div class="kick">Records · 2025–2026</div><h2 class="disp h2">숫자로 보는 phase</h2></div>
     <div class="rstats">
-      <div><b>29</b><span>수상 · 본선</span></div>
+      <div><b>30</b><span>수상 · 본선</span></div>
       <div><b>6</b><span>CTF 1등</span></div>
       <div><b>6</b><span>본선 진출</span></div>
       <div><b>12</b><span>수상 부원</span></div>
     </div>
   </div>
-  <div class="yr" data-y="2026"><h3 tabindex="0" role="button" aria-expanded="true">2026 <small>22</small><i>−</i></h3><div class="rows">
+  <div class="yr" data-y="2026"><h3 tabindex="0" role="button" aria-expanded="true">2026 <small>23</small><i>−</i></h3><div class="rows">
+    <div class="r"><span class="d">12월</span><span class="t">선린 고등해커 페스티벌 2등</span><span class="w">여현빈, 김정원, 신동효</span></div>
     <div class="r"><span class="d">12월</span><span class="t">선린 LLM기반 퍼징 워크플로우 취약점 탐색 우수 프로젝트</span><span class="w">여현빈, 신동효</span></div>
     <div class="r"><span class="d">12월</span><span class="t">LISATHON 2026 본선 3등</span><span class="w">신동효</span></div>
     <div class="r"><span class="d">11월</span><span class="t">현대오토에버 화이트해커 경진대회 최우수상</span><span class="w">임현빈</span></div>
