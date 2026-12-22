@@ -17,8 +17,8 @@
 <style>
 :root{--ink:#111;--ink2:#2a2a2a;--paper:#f2f0eb;--paper2:#e6e3dc;--paper3:#d6d3cb;--mut:#8a877f;--line:#cfccc4;--sans:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--disp:"Archivo","Pretendard",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;max-width:100vw;word-break:keep-all}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,90vw);margin:0 auto}
 .disp{font-family:var(--disp);font-weight:900;letter-spacing:-.03em;line-height:.95}
@@ -75,14 +75,14 @@ a{color:inherit;text-decoration:none}
 .hero .logo{width:min(380px,60vw);height:auto;display:block;color:#fff}
 .hero h1{font-family:var(--disp);font-weight:900;font-style:italic;font-size:clamp(26px,3.6vw,46px);letter-spacing:-.025em;line-height:1.02;margin-top:26px;padding-top:18px;border-top:2px solid #fff;max-width:640px}
 .hero p{margin-top:18px;font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.7);font-weight:500}
-.hero .cta{display:flex;gap:10px;margin-top:34px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
 .btn{display:inline-flex;align-items:center;padding:13px 22px;border:1.5px solid currentColor;font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:.2s}
 .hero .btn{color:#fff}.hero .btn.fill{background:#fff;color:var(--ink)}.hero .btn.fill:hover{background:transparent;color:#fff}.hero .btn:not(.fill):hover{background:#fff;color:var(--ink)}
 .hero .nums{position:absolute;right:5vw;bottom:36px;z-index:1;display:flex;gap:36px;color:var(--ink)}
 .hero .nums div{text-align:right}
 .hero .nums b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;line-height:1}
 .hero .nums span{display:block;margin-top:6px;font-size:12px;color:var(--mut);font-weight:600}
-@media(max-width:860px){.hero{flex-direction:column;justify-content:center;align-items:stretch}.hero .cut{clip-path:polygon(100% 90%,100% 100%,0 100%,0 97%)}.hero .wrap{padding:100px 0 0}.hero .nums{position:relative;z-index:1;width:90vw;margin:40px auto 120px;color:#fff;gap:28px;right:auto;bottom:auto}.hero .nums div{text-align:left}.hero .nums span{color:rgba(255,255,255,.55)}}
+@media(max-width:860px){.hero{flex-direction:column;justify-content:center;align-items:stretch}.hero .cut{clip-path:polygon(100% 90%,100% 100%,0 100%,0 97%)}.hero .wrap{padding:100px 0 0}.hero .nums{position:relative;z-index:1;width:90vw;margin:40px auto 120px;color:#fff;gap:28px;flex-wrap:wrap;right:auto;bottom:auto}.hero .nums div{text-align:left}.hero .nums span{color:rgba(255,255,255,.55)}}
 </style>
 <header class="hero dark" id="top">
   <div class="cut"></div>
@@ -101,7 +101,7 @@ a{color:inherit;text-decoration:none}
 
 <!-- MARQUEE -->
 <style>
-.mq{background:var(--ink);color:#fff;overflow:hidden;padding:16px 0;border-top:1px solid #2a2a2a}
+.mq{background:var(--ink);color:#fff;overflow:hidden;padding:16px 0;border-top:1px solid #2a2a2a;width:100%;max-width:100vw;contain:paint}
 .mqt{display:flex;width:max-content;animation:mq 30s linear infinite}
 .mqt span{display:flex;align-items:center;gap:40px;padding-right:40px;font-family:var(--disp);font-weight:800;font-style:italic;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap}
 .mqt svg{height:18px;width:auto;color:#fff}
@@ -199,7 +199,7 @@ a{color:inherit;text-decoration:none}
 </style>
 <section class="sec rec" id="records"><div class="wrap rv">
   <div class="top">
-    <div><div class="kick">Records · 2025–2026</div><h2 class="disp h2">숫자로 보는 Phase</h2></div>
+    <div><div class="kick">Records · 2025–2026</div><h2 class="disp h2">숫자로 보는 phase</h2></div>
     <div class="rstats">
       <div><b>29</b><span>수상 · 본선</span></div>
       <div><b>6</b><span>CTF 1등</span></div>
